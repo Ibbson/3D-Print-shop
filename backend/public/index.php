@@ -1,9 +1,12 @@
 <?php
+
 header('Content-Type: application/json');
 
-$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+require_once __DIR__ . '/../src/Router.php';
+require_once __DIR__ . '/../src/Controllers/HealthController.php';
 
-echo json_encode([
-    'message' => 'API is running',
-    'path' => $path,
-]);
+$router = new Router();
+
+$router->add('GET', '/health', [new HealthController(), 'index']);
+
+$router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
