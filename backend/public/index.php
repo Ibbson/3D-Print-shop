@@ -1,5 +1,8 @@
 <?php
 
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+session_start();
+
 header('Content-Type: application/json');
 
 require_once __DIR__ . '/../src/Database.php';
@@ -15,5 +18,8 @@ $router->add('GET', '/health/db', [$health, 'database']);
 
 $auth = new AuthController();
 $router->add('POST', '/register', [$auth, 'register']);
+$router->add('POST', '/login', [$auth, 'login']);
+$router->add('GET', '/me', [$auth, 'me']);
+$router->add('POST', '/logout', [$auth, 'logout']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
