@@ -14,3 +14,13 @@ CREATE TABLE users (
 );
 
 INSERT INTO roles (id, name) VALUES (1, 'customer'), (2, 'admin');
+
+CREATE TABLE products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  description TEXT,
+  price_cents INT NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  image_url VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
