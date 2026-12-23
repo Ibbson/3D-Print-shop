@@ -11,6 +11,7 @@ require_once __DIR__ . '/../src/Auth.php';
 require_once __DIR__ . '/../src/Controllers/HealthController.php';
 require_once __DIR__ . '/../src/Controllers/AuthController.php';
 require_once __DIR__ . '/../src/Controllers/AdminController.php';
+require_once __DIR__ . '/../src/Controllers/ProductController.php';
 
 $router = new Router();
 
@@ -26,5 +27,8 @@ $router->add('POST', '/logout', [$auth, 'logout']);
 
 $admin = new AdminController();
 $router->add('GET', '/admin/ping', [$admin, 'ping']);
+
+$products = new ProductController();
+$router->add('GET', '/products', [$products, 'index']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
